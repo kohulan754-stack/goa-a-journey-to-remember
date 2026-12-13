@@ -1,8 +1,3 @@
-
-/* =================================
-   APPROVED TRAVELLERS
-================================= */
-
 const travellers = [
   {
     id: "monica",
