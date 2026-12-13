@@ -2,167 +2,122 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#160d29">
-
-    <title>GOA — A Journey to Remember</title>
-
-    <meta name="description"
-          content="A little world of memories, adventures and beautiful moments in Goa.">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
-          rel="stylesheet">
-
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/animations.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160d29">
+  <title>GOA — A Journey to Remember</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
 </head>
-
 <body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
 
-    <div class="background-effects">
-        <div class="orb orb-one"></div>
-        <div class="orb orb-two"></div>
-        <div class="orb orb-three"></div>
+  <!-- LOGIN -->
+  <main id="loginPage" class="page login-page">
+    <div class="plane">✈</div>
+    <section class="glass login-card">
+      <div class="logo">G</div>
+      <p class="eyebrow">A LITTLE ESCAPE TO PARADISE</p>
+      <h1>Goa, here we come.</h1>
+      <p class="muted">Four travellers. Five days. A lifetime of memories.</p>
+      <p class="warning">⚠ DON'T YOU DARE ENTER THE WRONG NAME.</p>
+      <form id="loginForm">
+        <input id="travellerName" type="text" placeholder="Enter your full name" autocomplete="name" required>
+        <button class="primary-btn" type="submit">Begin the journey <span>→</span></button>
+      </form>
+      <p class="tiny">Enter your name exactly as it appears on your flight ticket.</p>
+    </section>
+    <p class="footer-note">DECEMBER 20 — 24, 2026 · GOA, INDIA</p>
+  </main>
+
+  <!-- WRONG NAME -->
+  <main id="scarePage" class="page hidden scare-page">
+    <div class="scare-content">
+      <div class="demon">👹</div>
+      <p class="eyebrow">IDENTITY NOT RECOGNIZED</p>
+      <h1>BE CAREFUL!!!</h1>
+      <p>Looks like someone is trying to sneak into this journey.</p>
+      <button id="escapeBtn" class="primary-btn">GET ME OUT OF HERE!</button>
     </div>
+  </main>
 
-    <div class="stars" aria-hidden="true"></div>
+  <!-- DASHBOARD -->
+  <main id="dashboardPage" class="page hidden dashboard-page">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Goa home"><span>G</span> GOA JOURNAL</a>
+      <button id="logoutBtn" class="small-btn">Exit ↗</button>
+    </header>
 
-    <!-- LOGIN PAGE -->
-
-    <main id="loginPage" class="page active">
-
-        <div class="plane-decoration" aria-hidden="true">
-            <span class="plane">✈</span>
-            <span class="plane-trail"></span>
-        </div>
-
-        <section class="login-card">
-
-            <div class="brand-mark">G</div>
-
-            <p class="eyebrow">A LITTLE ESCAPE TO PARADISE</p>
-
-            <h1>Goa, here we <em>come.</em></h1>
-
-            <p class="subtitle">
-                Some journeys are better when memories are collected.
-                Yours begins here.
-            </p>
-
-            <div class="warning-text">
-                ⚠ DON'T YOU DARE ENTER THE WRONG NAME.
-            </div>
-
-            <p class="hint">
-                Enter your name exactly as it appears on your flight ticket.
-            </p>
-
-            <form id="loginForm">
-
-                <label for="travellerName">YOUR NAME</label>
-
-                <div class="input-wrap">
-                    <span>✦</span>
-                    <input
-                        type="text"
-                        id="travellerName"
-                        placeholder="Enter your ticket name"
-                        autocomplete="name"
-                        required
-                    >
-                </div>
-
-                <p id="errorMessage" class="error-message"></p>
-
-                <button type="submit" class="enter-button">
-                    <span>Begin the journey</span>
-                    <span>→</span>
-                </button>
-
-            </form>
-
-            <div class="login-footer">
-                MADE WITH A LITTLE EXTRA LOVE
-                <span>♡</span>
-            </div>
-
-        </section>
-
-        <p class="bottom-note">
-            DECEMBER 20 — 24, 2026 · GOA, INDIA
-        </p>
-
-    </main>
-
-
-    <!-- WRONG NAME SCREEN -->
-
-    <section id="scarePage" class="page scare-page">
-
-        <div class="glitch-overlay"></div>
-
-        <div class="scare-content">
-
-            <div class="demon-face">👹</div>
-
-            <p class="scare-small">IDENTITY NOT RECOGNIZED</p>
-
-            <h1>BE CAREFUL!!!</h1>
-
-            <p>
-                You don't belong here...
-                <br>
-                Check that name again!
-            </p>
-
-            <button id="escapeButton" class="escape-button">
-                GET ME OUT OF HERE!
-            </button>
-
-        </div>
-
+    <section class="hero">
+      <p class="eyebrow">DECEMBER 20 — 24, 2026 · GOA</p>
+      <h1 id="welcomeTitle">Welcome, traveller.</h1>
+      <p id="welcomeText" class="muted">Your next chapter begins here.</p>
+      <div id="monicaMessage" class="special-message hidden">
+        ✨ Yaaay! Semester examinations completed! Time to relax and make beautiful memories.
+      </div>
+      <div class="trip-meta">
+        <div><strong>05</strong><span>DAYS</span></div>
+        <div><strong>04</strong><span>TRAVELLERS</span></div>
+        <div><strong>01</strong><span>UNFORGETTABLE TRIP</span></div>
+      </div>
     </section>
 
-
-    <!-- WELCOME PAGE -->
-
-    <section id="welcomePage" class="page welcome-page">
-
-        <div class="welcome-card">
-
-            <div class="welcome-symbol">✧</div>
-
-            <p class="eyebrow">YOUR GOA STORY STARTS NOW</p>
-
-            <h1 id="welcomeTitle">Welcome!</h1>
-
-            <p id="welcomeMessage" class="subtitle"></p>
-
-            <div id="specialMessage" class="special-message hidden">
-                <span class="celebration-icon">🎓</span>
-                <h2>YAAAAAY! YOU DID IT!</h2>
-                <p>
-                    Semester examinations completed!
-                    Time to take a little break and collect
-                    some beautiful memories. 💜
-                </p>
-            </div>
-
-            <button id="continueButton" class="enter-button">
-                Explore your Goa journey →
-            </button>
-
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE PLAN</p>
+          <h2>Your Goa itinerary</h2>
         </div>
-
+        <span class="muted">20 — 24 Dec</span>
+      </div>
+      <div id="itinerary" class="itinerary-grid"></div>
     </section>
 
+    <section class="section journal-section">
+      <p class="eyebrow">YOUR PERSONAL SPACE</p>
+      <h2>Your travel journal</h2>
+      <p class="muted">Write your own story. Your entries are saved on this device for now.</p>
+      <div id="journalList" class="journal-list"></div>
+    </section>
 
-    <script src="js/travellers.js"></script>
-    <script src="js/app.js"></script>
+    <footer class="dashboard-footer">
+      <p>GOA — A JOURNEY TO REMEMBER</p>
+      <span>Made for memories that stay.</span>
+    </footer>
+  </main>
 
+  <!-- JOURNAL EDITOR -->
+  <main id="journalPage" class="page hidden journal-page">
+    <header class="topbar">
+      <button id="backBtn" class="small-btn">← Back to itinerary</button>
+      <span class="brand">GOA JOURNAL</span>
+    </header>
+    <section class="editor glass">
+      <p class="eyebrow" id="dayLabel">YOUR DAY IN GOA</p>
+      <h1 id="destinationTitle">Your destination</h1>
+      <p id="destinationDescription" class="muted"></p>
+
+      <label for="feeling">How are you feeling today?</label>
+      <textarea id="feeling" rows="3" placeholder="Excited? Nervous? Already dreaming of the beach?"></textarea>
+
+      <label for="experience">Tell us about your experience</label>
+      <textarea id="experience" rows="6" placeholder="What did you see, do, taste or discover?"></textarea>
+
+      <label for="memory">Your favourite moment</label>
+      <textarea id="memory" rows="3" placeholder="A moment you want to remember forever..."></textarea>
+
+      <label for="finalThought">How did the day end?</label>
+      <textarea id="finalThought" rows="3" placeholder="Your final thoughts..."></textarea>
+
+      <button id="saveJournalBtn" class="primary-btn">Save my memories ✓</button>
+      <p id="saveStatus" class="tiny"></p>
+    </section>
+  </main>
+
+  <script src="js/travellers.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
