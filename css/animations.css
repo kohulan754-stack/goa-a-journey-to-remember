@@ -1,0 +1,179 @@
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+.orb-one {
+    animation: floatOne 12s ease-in-out infinite alternate;
+}
+
+.orb-two {
+    animation: floatTwo 15s ease-in-out infinite alternate;
+}
+
+.plane-decoration {
+    animation: planeFloat 5s ease-in-out infinite;
+}
+
+.page.active {
+    animation: pageAppear 0.7s ease both;
+}
+
+@keyframes floatOne {
+    to {
+        transform: translate(70px, 60px);
+    }
+}
+
+@keyframes floatTwo {
+    to {
+        transform: translate(-60px, -70px);
+    }
+}
+
+@keyframes planeFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes pageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HORROR SCREEN */
+
+.scare-page {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at center, #4c102b, #16000b 70%);
+    text-align: center;
+}
+
+.scare-content {
+    position: relative;
+    z-index: 2;
+    padding: 25px;
+    animation: scareEntrance 0.45s ease both;
+}
+
+.demon-face {
+    font-size: clamp(100px, 25vw, 175px);
+    filter: drop-shadow(0 0 30px #ff164d);
+    animation: demonShake 0.2s infinite;
+}
+
+.scare-small {
+    margin: 15px 0;
+    color: #ff7b9e;
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.scare-content h1 {
+    color: #ff254f;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 9vw, 65px);
+    text-shadow: 0 0 25px red;
+    animation: textGlitch 0.3s infinite;
+}
+
+.scare-content p:not(.scare-small) {
+    margin-top: 15px;
+    color: #f2c7d4;
+    line-height: 1.8;
+}
+
+.escape-button {
+    margin-top: 30px;
+    padding: 15px 25px;
+    border: 1px solid #ff6684;
+    border-radius: 10px;
+    background: transparent;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.escape-button:hover {
+    background: #a30d36;
+    box-shadow: 0 0 30px #ff164d;
+}
+
+.glitch-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        transparent 0px,
+        rgba(255, 0, 60, 0.06) 2px,
+        transparent 4px
+    );
+}
+
+@keyframes scareEntrance {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes demonShake {
+    0%, 100% {
+        transform: rotate(-3deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(3deg) scale(1.04);
+    }
+}
+
+@keyframes textGlitch {
+    0%, 100% {
+        transform: translate(0);
+    }
+
+    25% {
+        transform: translate(2px, -1px);
+    }
+
+    50% {
+        transform: translate(-2px, 1px);
+    }
+
+    75% {
+        transform: translate(1px, 2px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
